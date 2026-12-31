@@ -1,0 +1,82 @@
+# VeilSight Governance Suite (`veilsight-governance` v2.1.1)
+
+**Standalone, offline, deterministic execution-boundary governance and NIST FIPS 205 post-quantum audit suite.** Zero network dependencies. Zero AI/LLM layer in the enforcement path.
+
+---
+
+## Core Capabilities
+
+* **Boundary Gate & Policy Pinning (`bin/veilsight-gate`, `bin/veilsight-verify`, `core/`):** Fail-closed policy evaluation, 64-hex `policy_sha256` digest pinning, mandatory `kid` pinning, and hybrid `Ed25519` + **NIST FIPS 205 `SLH-DSA`** signatures.
+* **MCP Proxy & OTel Export (`bin/veilsight-mcp-proxy`, `bin/veilsight-otel-export`):** Drop-in local execution gating for Model Context Protocol (MCP) tool calls and structured OpenTelemetry audit export.
+* **Mass Chat & Transcript Auditing (`bin/veilsight-mass-audit`, `src/vs_chat/audit/mass_chat_auditor.py`, `src/vs_chat/core_bridge.py`):** Offline batch auditing of multi-turn conversation logs and interaction transcripts for structural drift, entropy spikes, and Point-of-No-Return (PONR) lock transitions.
+* **Structural Dynamics & Two-Key Override (`src/vs_chat/`, `src/chat_core/`, `src/dynamics/`):** Deterministic entropy, drift, SRI, and PONR state transitions (`SAFE` / `THROTTLE` / `BLOCK` / `FAIL_CLOSED`) with dual-key human override attestation.
+* **Audit, Replay, Key Rotation & Lockdown (`bin/veilsight-audit`, `bin/veilsight-checkpoint`, `bin/veilsight-key-rotate`, `bin/veilsight-lockdown`, `src/integrity/`, `src/veilsight_trust/`):** Append-only WORM hash-chained JSONL ledger, strict offline replay, `MANIFEST.sha256` hygiene verification, CT-style pairwise SHA-256 Merkle checkpoints, key rotation, revocation lists, and emergency lockdown.
+* **Deterministic Cryptography & Anchoring (`src/veilsight_gov/crypto_suite.py`, `src/veilchain/`):** Hybrid PQC (`Ed25519` + `SLH-DSA`), `AES-256-GCM`, `Fernet`, and hash-only external anchor compatibility.
+
+### Claim Boundary
+
+VeilSight measures deterministic structural dynamics, enforces SHA-256-pinned policies, and produces tamper-evident cryptographic audit records. **It does not claim to infer semantic intent, truth, or sentiment.**
+
+---
+
+## Included Standalone CLIs (`bin/` — 10 Executables)
+
+| CLI | Role |
+|---|---|
+| `bin/vs-gov` | Top-level entry point & full offline `selftest` harness |
+| `bin/veilsight-gate` | Fail-closed policy & structural-integrity action gate |
+| `bin/veilsight-verify` | Read-only offline receipt, chain, policy-pin & PQC verifier |
+| `bin/veilsight-mass-audit` | Batch offline auditing of chat & interaction transcripts (`v2.1.1`) |
+| `bin/veilsight-mcp-proxy` | Offline execution gate proxy for MCP tool calls |
+| `bin/veilsight-otel-export` | Export verified governance telemetry in OTel format |
+| `bin/veilsight-audit` | Audit ledger inspection and deterministic replay |
+| `bin/veilsight-checkpoint` | Pairwise SHA-256 CT-style Merkle checkpoint sealing |
+| `bin/veilsight-key-rotate` | Signed key rotation and append-only keyring management |
+| `bin/veilsight-lockdown` | Emergency fail-closed lockdown trigger |
+
+---
+
+## Cold Verification (Zero Network, ~10 Seconds)
+
+**Prerequisites (`pyproject.toml`):** Python `>= 3.10`, `cryptography >= 42.0`, `numpy >= 1.24`; optional `slhdsa` for live hybrid FIPS 205 PQC signing/verification; optional `reportlab >= 4.0` and `Pillow >= 10.0` for PDF export.
+
+Unpack into a clean directory (or `--network=none` container) and run with bytecode generation disabled so Python does not write stray `.pyc` files into the verified tree:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 bin/vs-gov selftest
+echo "EXIT=$?"
+```
+
+### Reference Verification Output (`v2.1.1`, Python 3.13, `EXIT=0`)
+
+* `MANIFEST.sha256`: **143/143** exact match, `0` extra files
+* `py_compile`: **113/113** Python files clean
+* Zero-leak hygiene: `0` private keys, `0` HMAC secrets, `0` `.pyc`
+* Gate ledger (`receipts.jsonl`, 4 rows): `chain=OK`, `policy_pin=OK`, verify `~136 ms`
+* Gate checkpoint (`checkpoint_20261228T012928Z.json`, `23,459` bytes): verify `~35 ms`
+* Negative tamper suite: **3/3 rejected** (`rc!=0`)
+* `crypto_suite`: `aes256_gcm: True`, `fernet: True`, `ed25519: True`, `slhdsa: True`
+* Core module imports + SVG badge render: `OK`
+
+---
+
+## Post-Quantum Readiness (EO 14412 / NIST FIPS 205)
+
+Under Executive Order 14412 (June 22, 2026) and NIST's December 30, 2026 transition timeline deprecating elliptic curves under 384 bits (including `Ed25519`, disallowed for federal use after December 31, 2027 except for legacy verification), VeilSight already seals receipts and Merkle checkpoints with stateless hash-based **SLH-DSA (NIST FIPS 205)** alongside transitional `Ed25519` verification—and outputs pure SHA-256 digests for hash-only external anchoring.
+
+---
+
+## License & Commercial Use
+
+Dual-licensed by **RA144 Cosmic Technologies LLC** (Patent Pending — U.S. Provisional No. `63/976,790`):
+
+* **Free** for personal, academic, non-profit, and 30-day sandbox evaluation — see [`LICENSE.md`](LICENSE.md).
+* **Commercial production, MCP/SaaS deployment, client audits, or OEM embedding** requires a paid Commercial License — see [`COMMERCIAL_LICENSE.md`](COMMERCIAL_LICENSE.md).
+
+---
+
+## Commercial Licensing & Instant Checkout (Stripe)
+- **Tier 1 — Team / Startup ($399/yr or $499 one-time):** https://buy.stripe.com/9B6eVd0nB0mzexn63heZ206
+- **Tier 2 — Compliance & Mass-Audit Setup Pack ($1,250):** https://buy.stripe.com/bJe14n5HVb1dblb77leZ205
+- **Tier 3 — 90-Day OEM / Partner Integration Pilot ($2,500):** https://buy.stripe.com/8x26oH5HV1qD2OF0IXeZ204
+- **Verified Release Archive (`v2.1.1`) SHA-256:** `fd260813d15c6ff12dab24aba2e813608377e356d4a6eaf66280a0f834d8eb43`
