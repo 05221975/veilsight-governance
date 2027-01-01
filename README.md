@@ -84,6 +84,17 @@ Dual-licensed by **RA144 Cosmic Technologies LLC** (Patent Pending — U.S. Prov
 
 ---
 
+### Independent Verification (Pass 2 — Rigel, 2026-12-31)
+
+An independent, offline Pass 2 execution audit was performed by **Rigel** (`bench-pass2-01`) inside a zero-network sandbox (`PYTHONDONTWRITEBYTECODE=1`, Python 3.12.3, `slhdsa 0.2.5`) against the **`v2.0.0` core release tarball** (`180,157` bytes, SHA-256 `ec6883e754ab90b2db80cd4aa2263e2df286db39d2bbe5278358c7e22bab3579`)—the core engine carried unchanged into `v2.1.1` (`bin/veilsight-mass-audit` layered on top).
+
+* **Verified paths:** Cold `selftest` passed (`EXIT=0`: `137/137` manifest match, `110/110` `py_compile`, zero private keys/HMAC secrets/`.pyc`, `3/3` negative tamper rejections). Live CLI runs under fresh bench-generated hybrid keys reproduced deterministic `ALLOW`, `BLOCK` (`0.7` entropy), and `DENY` (`0.9` entropy) receipts (`~152–169 ms` per hybrid signature), Merkle checkpoint verification (`23,446` bytes), `veilsight-audit`, and `veilsight-key-rotate --dry-run`.
+* **Two-signer receipt seam (replayed locally on `v2.1.1`):** The 5-row cross-boundary ledger (`ledger_mixed.jsonl`) failed closed under either single public key directory alone (`row=4` on Rigel's bench; `row=0` on local `v2.1.1` replay) and passed whole (`rows=5`, `chain=OK`, `policy_pin=OK`) once both public key sets were merged. Pass 2 archive manifest verified `20/20` exact SHA-256 and byte-size match.
+* **Observed refusals (by design):** `veilsight-lockdown engage/release` failed closed (`FileNotFoundError: no hybrid private key pair`) because the release archive ships zero private keys; `status` read `{"lockdown": false}`.
+* **Out of scope for offline Pass 2:** Network/loopback surfaces (`bin/veilsight-mcp-proxy`, OTEL export, `gate serve`).
+
+---
+
 ## Commercial Licensing & Instant Checkout (Stripe)
 - **Tier 1 — Team / Startup ($499 one-time):** https://buy.stripe.com/9B6eVd0nB0mzexn63heZ206
 - **Tier 2 — Compliance & Mass-Audit Setup Pack ($1,250):** https://buy.stripe.com/bJe14n5HVb1dblb77leZ205
