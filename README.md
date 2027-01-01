@@ -40,6 +40,14 @@ VeilSight measures deterministic structural dynamics, enforces SHA-256-pinned po
 
 **Prerequisites (`pyproject.toml`):** Python `>= 3.10`, `cryptography >= 42.0`, `numpy >= 1.24`; optional `slhdsa` for live hybrid FIPS 205 PQC signing/verification; optional `reportlab >= 4.0` and `Pillow >= 10.0` for PDF export.
 
+Download the `v2.1.1` release archive from GitHub Releases and verify its SHA-256 before unpacking:
+
+```bash
+curl -LO https://github.com/05221975/veilsight-governance/releases/download/v2.1.1/veilsight-governance-v2.1.1.tar.gz
+echo "fd260813d15c6ff12dab24aba2e813608377e356d4a6eaf66280a0f834d8eb43  veilsight-governance-v2.1.1.tar.gz" | sha256sum -c -
+tar -xzf veilsight-governance-v2.1.1.tar.gz
+```
+
 Unpack into a clean directory (or `--network=none` container) and run with bytecode generation disabled so Python does not write stray `.pyc` files into the verified tree:
 
 ```bash
@@ -49,7 +57,7 @@ echo "EXIT=$?"
 
 ### Reference Verification Output (`v2.1.1`, Python 3.13, `EXIT=0`)
 
-* `MANIFEST.sha256`: **143/143** exact match, `0` extra files
+* `MANIFEST.sha256`: **145/145** exact match, `0` extra files
 * `py_compile`: **113/113** Python files clean
 * Zero-leak hygiene: `0` private keys, `0` HMAC secrets, `0` `.pyc`
 * Gate ledger (`receipts.jsonl`, 4 rows): `chain=OK`, `policy_pin=OK`, verify `~136 ms`
@@ -60,9 +68,10 @@ echo "EXIT=$?"
 
 ---
 
-## Post-Quantum Readiness (EO 14412 / NIST FIPS 205)
+## Post-Quantum Readiness & Multi-Signer Receipt Seam (EO 14412 / NIST FIPS 205)
+Under Executive Order 14412 (June 22, 2026) and NIST's December 30, 2026 transition timeline—which deprecated elliptic curves under 384 bits (including Ed25519) immediately and disallows them standalone after December 31, 2027—VeilSight seals execution receipts and Merkle checkpoints with stateless hash-based **SLH-DSA (NIST FIPS 205)** paired with transitional **Ed25519** in a hybrid signature, alongside pure SHA-256 digests for external hash-only anchoring.
 
-Under Executive Order 14412 (June 22, 2026) and NIST's December 30, 2026 transition timeline deprecating elliptic curves under 384 bits (including `Ed25519`, disallowed for federal use after December 31, 2027 except for legacy verification), VeilSight already seals receipts and Merkle checkpoints with stateless hash-based **SLH-DSA (NIST FIPS 205)** alongside transitional `Ed25519` verification—and outputs pure SHA-256 digests for hash-only external anchoring.
+**Cross-Boundary Receipt Seam:** Independent systems can append receipts to a single hash-chained ledger without sharing private keys or exposing source internals. Offline verification (`bin/veilsight-verify`) fails closed on any unrecognized signer and passes the full chain once each system's public keys are placed in the verifier trust directory.
 
 ---
 
@@ -76,7 +85,7 @@ Dual-licensed by **RA144 Cosmic Technologies LLC** (Patent Pending — U.S. Prov
 ---
 
 ## Commercial Licensing & Instant Checkout (Stripe)
-- **Tier 1 — Team / Startup ($399/yr or $499 one-time):** https://buy.stripe.com/9B6eVd0nB0mzexn63heZ206
+- **Tier 1 — Team / Startup ($499 one-time):** https://buy.stripe.com/9B6eVd0nB0mzexn63heZ206
 - **Tier 2 — Compliance & Mass-Audit Setup Pack ($1,250):** https://buy.stripe.com/bJe14n5HVb1dblb77leZ205
 - **Tier 3 — 90-Day OEM / Partner Integration Pilot ($2,500):** https://buy.stripe.com/8x26oH5HV1qD2OF0IXeZ204
 - **Verified Release Archive (`v2.1.1`) SHA-256:** `fd260813d15c6ff12dab24aba2e813608377e356d4a6eaf66280a0f834d8eb43`
