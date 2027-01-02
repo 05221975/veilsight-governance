@@ -19,11 +19,11 @@ VeilSight measures deterministic structural dynamics, enforces SHA-256-pinned po
 
 ---
 
-## Included Standalone CLIs (`bin/` — 10 Executables)
+## Included Standalone CLIs (`bin/` — 11 Executables)
 
 | CLI | Role |
 |---|---|
-| `bin/vs-gov` | Top-level entry point & full offline `selftest` harness |
+| `bin/vs-gov` | Top-level entry point, preflight `doctor`, `pack` & full offline `selftest` harness |
 | `bin/veilsight-gate` | Fail-closed policy & structural-integrity action gate |
 | `bin/veilsight-verify` | Read-only offline receipt, chain, policy-pin & PQC verifier |
 | `bin/veilsight-mass-audit` | Batch offline auditing of chat & interaction transcripts (`v2.1.3`) |
@@ -33,6 +33,7 @@ VeilSight measures deterministic structural dynamics, enforces SHA-256-pinned po
 | `bin/veilsight-checkpoint` | Pairwise SHA-256 CT-style Merkle checkpoint sealing |
 | `bin/veilsight-key-rotate` | Signed key rotation and append-only keyring management |
 | `bin/veilsight-lockdown` | Emergency fail-closed lockdown trigger |
+| `bin/veilsight-pack` | Bit-for-bit reproducible release tarball packager (`v2.1.3`) |
 
 ---
 
@@ -57,7 +58,7 @@ echo "EXIT=$?"
 
 ### Reference Verification Output (`v2.1.3`, Python 3.13, `EXIT=0`)
 
-* `MANIFEST.sha256`: **145/145** exact match, `0` extra files
+* `MANIFEST.sha256`: **146/146** exact match, `0` extra files
 * `py_compile`: **113/113** Python files clean
 * Zero-leak hygiene: `0` private keys, `0` HMAC secrets, `0` `.pyc`
 * Gate ledger (`receipts.jsonl`, 4 rows): `chain=OK`, `policy_pin=OK`, verify `~136 ms`
@@ -105,7 +106,8 @@ Two independent, adversarial execution audits were performed by **[Rigel Randolp
 ---
 
 ## Commercial Licensing & Instant Checkout (Stripe)
-- **Tier 1 — Team / Startup ($499 one-time):** https://buy.stripe.com/9B6eVd0nB0mzexn63heZ206
-- **Tier 2 — Compliance & Mass-Audit Setup Pack ($1,250):** https://buy.stripe.com/bJe14n5HVb1dblb77leZ205
-- **Tier 3 — 90-Day OEM / Partner Integration Pilot ($2,500):** https://buy.stripe.com/8x26oH5HV1qD2OF0IXeZ204
-- **Verified Release Archive (`v2.1.1`) SHA-256:** `fd260813d15c6ff12dab24aba2e813608377e356d4a6eaf66280a0f834d8eb43`
+- **Tier 1 — Team / Production ($499/year):** https://buy.stripe.com/28E4gz6LZ0mz9d31N1eZ207 *(up to 10 seats / 25 nodes; internal use only; all `v2.x` releases)*
+- **Tier 2 — Compliance & Mass-Audit Setup Pack ($2,500 one-time):** https://buy.stripe.com/28E9ATgmzfhtblb0IXeZ208 *(up to 25 seats / 50 nodes + compliance policy pack & mass-audit setup)*
+- **Tier 3 — 90-Day OEM / Partner Integration Pilot ($5,000 one-time):** https://buy.stripe.com/28E7sL8U78T5dtj3V9eZ20b *(non-production pilot, 100% creditable toward OEM license)*
+- **Tier 4 — Enterprise Air-Gapped / OEM Redistribution (from $25,000/year):** Contact RA144 Cosmic Technologies LLC (see `COMMERCIAL_LICENSE.md`)
+- **Verified Release Archive (`v2.1.3`) SHA-256:** `196f5d320fab012b838e8e42ec84042909cf5e04e9dab8d47640405756082bad`
