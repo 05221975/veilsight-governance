@@ -44,7 +44,7 @@ Download the `v2.1.2` release archive from GitHub Releases and verify its SHA-25
 
 ```bash
 curl -LO https://github.com/05221975/veilsight-governance/releases/download/v2.1.2/veilsight-governance-v2.1.2.tar.gz
-echo "eabb7f2fc383f6bee79de96cdb1860d95b3cce0756c8255495b3f2e1ae6e90ab  veilsight-governance-v2.1.2.tar.gz" | sha256sum -c -
+echo "1c666e4583692a5484d05e968e6a386748b34ed63e8edf8cd8acbf8351efae7d  veilsight-governance-v2.1.2.tar.gz" | sha256sum -c -
 tar -xzf veilsight-governance-v2.1.2.tar.gz
 ```
 
