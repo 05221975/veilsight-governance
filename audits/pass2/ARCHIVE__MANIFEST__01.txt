@@ -1,0 +1,25 @@
+VeilSight Governance v2.0.0 — Pass 2 bench archive (Muse bench, 2026-12-31)
+Prepared for Damon Rice at his request, 2027-01-01. Exclusion: scratch/priv (the bench
+identity bench-pass2-01 private keys) is not included; every verification in the run
+record runs from the public material included here.
+
+3e03c28eca77deed80e8366d3b1969660c0e1e3b5bef8506f35a6de9d74ea5ed  4400  RUN__PASS2__01.md
+ee7e63b788f5a0db615f915193a3fc50cfb567b91605ec6fb67ed91e9b2df6e4  23446  scratch/checkpoint_fresh.json
+a544c28989f5574e981650651c79b3011610fc092675e5776b9ca79b20f473d1  71017  scratch/ledger_fresh.jsonl
+1656176b24e97364c7d145b94309c69b34bb2a157f1a4321f3d591d627f49bd6  118306  scratch/ledger_mixed.jsonl
+71c7dc07a719f3b31e0f08e9adfb6fdcc6e4b401dd7ad74b6d355744554bb9c0  23834  scratch/out_allow.json
+ca711df5ccab4fab06c93b0a21a06979ba53ce848101ddc383708a1993393451  23825  scratch/out_block.json
+8c5711124dd36ab8d48960985142b75dba212d624d8c9dd33a128fd7ddc73510  23829  scratch/out_deny.json
+5dfbf518b56c48fe137d50d56de21cd62119392d02bccda7c953bc55f5a2c012  806  scratch/out_lock.json
+7893e621069f3079d10d8a711b0abc59c4ed47f2bfd17ef2516f17546c48ecd8  23834  scratch/out_mixed.json
+e8c8779c79b5b7aaa1411a8ae66c2447b216f17e75e31bafd4c7c31c49d206c2  205  scratch/req_allow.json
+3b5446b09c439a4a87d94f21f11f1c15ab3debb3dc9000c110d84700ea720eba  205  scratch/req_block.json
+e6e847ff41393ddf8e9dc56e72ed74934393cf2434ce385c5d7624b87aa1230e  203  scratch/req_deny.json
+8eefa54d6966ae96e8c66f6aa96969461ea43e31cc0045d66d2cc311467fc4b8  32  scratch/pub/bench-pass2-01.ed25519.pub
+4e861c731df415a82cdd95af1f81502b3db3d5ad015a985810f98d14d3f7e69b  32  scratch/pub/bench-pass2-01.slhdsa.pub
+8eefa54d6966ae96e8c66f6aa96969461ea43e31cc0045d66d2cc311467fc4b8  32  scratch/pubmerged/bench-pass2-01.ed25519.pub
+4e861c731df415a82cdd95af1f81502b3db3d5ad015a985810f98d14d3f7e69b  32  scratch/pubmerged/bench-pass2-01.slhdsa.pub
+04be98a1ed59fcb2b93262aac1e871e30537d6cb532c91e9ffc6970b328889ab  388  scratch/pubmerged/keyring.example.json
+6dbdd971f16687faee55fc64ff07e674d6abff49c287cd56c4f36aab6129e4bc  1802  scratch/pubmerged/keyring.json
+927f664eb663f0447d996220808a844a3986c1cbaf183eee106f1185d8ef201a  32  scratch/pubmerged/veilsight-oracle-pqc-v22-01.ed25519.pub
+1429244c7182d6f85e78ee9bf55aee3d405f794b2f30e02c780e4323374b2da2  32  scratch/pubmerged/veilsight-oracle-pqc-v22-01.slhdsa.pub
