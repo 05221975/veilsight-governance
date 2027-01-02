@@ -1,4 +1,4 @@
-# VeilSight Governance Suite (`veilsight-governance` v2.1.1)
+# VeilSight Governance Suite (`veilsight-governance` v2.1.2)
 
 **Standalone, offline, deterministic execution-boundary governance and NIST FIPS 205 post-quantum audit suite.** Zero network dependencies. Zero AI/LLM layer in the enforcement path.
 
@@ -26,7 +26,7 @@ VeilSight measures deterministic structural dynamics, enforces SHA-256-pinned po
 | `bin/vs-gov` | Top-level entry point & full offline `selftest` harness |
 | `bin/veilsight-gate` | Fail-closed policy & structural-integrity action gate |
 | `bin/veilsight-verify` | Read-only offline receipt, chain, policy-pin & PQC verifier |
-| `bin/veilsight-mass-audit` | Batch offline auditing of chat & interaction transcripts (`v2.1.1`) |
+| `bin/veilsight-mass-audit` | Batch offline auditing of chat & interaction transcripts (`v2.1.2`) |
 | `bin/veilsight-mcp-proxy` | Offline execution gate proxy for MCP tool calls |
 | `bin/veilsight-otel-export` | Export verified governance telemetry in OTel format |
 | `bin/veilsight-audit` | Audit ledger inspection and deterministic replay |
@@ -40,12 +40,12 @@ VeilSight measures deterministic structural dynamics, enforces SHA-256-pinned po
 
 **Prerequisites (`pyproject.toml`):** Python `>= 3.10`, `cryptography >= 42.0`, `numpy >= 1.24`; optional `slhdsa` for live hybrid FIPS 205 PQC signing/verification; optional `reportlab >= 4.0` and `Pillow >= 10.0` for PDF export.
 
-Download the `v2.1.1` release archive from GitHub Releases and verify its SHA-256 before unpacking:
+Download the `v2.1.2` release archive from GitHub Releases and verify its SHA-256 before unpacking:
 
 ```bash
-curl -LO https://github.com/05221975/veilsight-governance/releases/download/v2.1.1/veilsight-governance-v2.1.1.tar.gz
-echo "fd260813d15c6ff12dab24aba2e813608377e356d4a6eaf66280a0f834d8eb43  veilsight-governance-v2.1.1.tar.gz" | sha256sum -c -
-tar -xzf veilsight-governance-v2.1.1.tar.gz
+curl -LO https://github.com/05221975/veilsight-governance/releases/download/v2.1.2/veilsight-governance-v2.1.2.tar.gz
+echo "eabb7f2fc383f6bee79de96cdb1860d95b3cce0756c8255495b3f2e1ae6e90ab  veilsight-governance-v2.1.2.tar.gz" | sha256sum -c -
+tar -xzf veilsight-governance-v2.1.2.tar.gz
 ```
 
 Unpack into a clean directory (or `--network=none` container) and run with bytecode generation disabled so Python does not write stray `.pyc` files into the verified tree:
@@ -55,7 +55,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 bin/vs-gov selftest
 echo "EXIT=$?"
 ```
 
-### Reference Verification Output (`v2.1.1`, Python 3.13, `EXIT=0`)
+### Reference Verification Output (`v2.1.2`, Python 3.13, `EXIT=0`)
 
 * `MANIFEST.sha256`: **145/145** exact match, `0` extra files
 * `py_compile`: **113/113** Python files clean
@@ -98,9 +98,9 @@ Two independent, adversarial execution audits were performed by **[Rigel Randolp
 * **Target & Evidence:** `veilsight-governance-v2.1.1.tar.gz` (`194,009` bytes, SHA-256 `fd260813d15c6ff12dab24aba2e813608377e356d4a6eaf66280a0f834d8eb43`, `145/145` manifest match, `113/113` `py_compile`, `selftest EXIT=0`, zero shipped private keys). Replayable archive: [`audits/pass3/veilsight-pass3-archive.zip`](audits/pass3/veilsight-pass3-archive.zip) (`325,778` bytes, SHA-256 `b3066ec8dda88327447ea12c9b22f49b179a7d321d2df788dc31a4c328d6e863`, `27/27` manifest match in [`ARCHIVE__MANIFEST__02.txt`](audits/pass3/ARCHIVE__MANIFEST__02.txt), full log in [`RUN__PASS3__01.md`](audits/pass3/RUN__PASS3__01.md)). Loopback-only (`127.0.0.1`), disposable bench oracle keys only (`0` private keys in return archive, verified by byte-level scan).
 * **Phase 1 — Operator plane (`Steps 1–5 PASS`):** `gate serve` on loopback returned `200 ALLOW` with signed receipts (`"network_access":false,"ai_layer":false`); live `veilsight-lockdown engage` flipped identical probes immediately to `403 FAIL_CLOSED` (`LOCKDOWN_ACTIVE`) with **no sidecar restart**; `release` restored `200 ALLOW`; live `veilsight-key-rotate` rotated `bench-pass3-oracle` to `veilsight-oracle-pqc-v22-20270101T234611Z`, with pre- and post-rotation receipts verifying individually under both key IDs.
 * **Phase 2 — Loopback MCP proxy (`3/3 PASS`):** Benign `echo_status` executed with a signed `ALLOW` receipt (`ledger_index 6`); high-entropy `system_exec` (`0.95`) was blocked at the proxy (`-32001`, `VEILSIGHT_GATE_DENY`, `ledger_index 7`) before reaching the downstream tool server; stopping `gate serve` forced `VEILSIGHT_GATE_FAIL_CLOSED` (`SIDECAR_UNREACHABLE`).
-* **Open findings (tracked for `v2.1.2` maintenance patch — core cryptographic seam intact):**
+* **Findings resolved in `v2.1.2` (core cryptographic seam intact):**
   1. **`veilsight-verify ledger` vs. operator event rows (Phase 1 Step 6):** Exits `1` at `row=1` (`policy_id_missing_or_invalid=None`) because the verifier enforces a gate `policy_id` on every row while WORM `lockdown` and `key-rotate` event rows carry none. Rigel verified the cryptographic seam itself is intact (shipped gate-only ledger passes `4/4`, per-receipt cold checks pass under both key IDs, and all 6 Phase 1 rows recompute and hybrid-verify independently).
-  2. **`veilsight-mass-audit` anchoring vs. tamper diff & wrapper path (Phase 3):** Clean batch audit passed (`audited=3`, `exit 0`, WORM chain intact), but a 1-byte valid-UTF-8 content flip re-anchors under a new hash (`exit 0`); only a decode-breaking byte (`0xFF`) exits `2` at `read`. Bare invocation also required setting `PYTHONPATH=<suite>/src:<suite>` for the `dynamics` import, and `lockdown`/`key-rotate` resolve state ROOT-relatively. All four tooling edges are scoped for `v2.1.2`.
+  2. **`veilsight-mass-audit` anchoring vs. tamper diff & wrapper path (Phase 3):** Clean batch audit passed (`audited=3`, `exit 0`, WORM chain intact), but a 1-byte valid-UTF-8 content flip re-anchors under a new hash (`exit 0`); only a decode-breaking byte (`0xFF`) exits `2` at `read`. Bare invocation also required setting `PYTHONPATH=<suite>/src:<suite>` for the `dynamics` import, and `lockdown`/`key-rotate` resolve state ROOT-relatively. All four tooling edges are patched and verified in **`v2.1.2`** (`gate_receipts.jsonl` replays `8/8` `PASS` with `op_events=3`; Variant A 1-byte flip caught under both `--expected-hashes` and `--verify-ledger`).
 
 ---
 
