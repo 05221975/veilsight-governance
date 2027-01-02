@@ -1,0 +1,29 @@
+VeilSight Pass 3 return archive manifest (SHA-256 + byte size per member; this manifest does not list itself)
+
+5ecade8a18599b2c7a6bcbc5ed32ab2facf2346ada8220ac09baa9699bfacb4b     19064  RUN__PASS3__01.md
+244b43cf0289274e6a4b6bae165cd4b3840270bde12d2781c2d787abde059917      1548  fixtures/audit_batch_clean/pass3_mcp_session.txt
+6dda3faf0dca4ed5b1c69a1e6fcb8e2f494b518cf7625acd1316a9d0080841ae        90  fixtures/audit_batch_clean/sample_chat.txt
+2e0a4a217e0ce305d0450633fde810c1d242912c3b522a18af7fabca8b9ce4a5       903  fixtures/audit_batch_clean/sample_chat_full.txt
+870586b8037c92ec326050327f5bc5a9b732d696b4bb7f66ae2fe7d4bd291d44       903  fixtures/audit_batch_tampered/sample_chat_full.txt
+6eea4866f485f77798893ec90e1b3a9ab8361aae37fc79ce4739cca028babccd      2944  fixtures/mcp_driver.py
+7fa99c42d05fb9d25cfb55586e0716005946e58f5969dd09d9e34fc2954ca3d0      1254  fixtures/mcp_transcript_down.json
+949ef50006b71b74de96f83587ab736bd43e8a6166daf2e62e577f5f43858831      3130  fixtures/mcp_transcript_live.json
+50513e76d5756908d5df0dbcdd9fc51604f7a42d2bfcd9a0d8962f1570baa6a9     23842  fixtures/postrot_receipt.json
+2fe7823b0d8c2b4add41a114ed19a6cb0251ef278eff59abe62eb5349bb3e583     23715  fixtures/probe1_response.txt
+7f51d49b0d199adf85374518de0c62a6de9d084c90188f471bd55615586a002c     23705  fixtures/probe2_response.json
+9c3adb2711532d7e282ac7ff681d221dc81f0c89ace5db5910917a1a259e32be       305  fixtures/probe_lockdown_response.txt
+547412d448b85b0df881f7a9ba405a614ac7d92ce466fc543c1d551588f98675       182  fixtures/req_benign.json
+4a73cd92c0917bf6335eb7475bb50807422fe42495b48c68dc7e034c5ee484be       182  fixtures/req_benign2.json
+8492ce91428be7f3b506756b2dc904be91c91268ccad4d0a9f7ad56ffa9744df       184  fixtures/req_postrot.json
+f78e7cd0a311e084a482716b7e805a7fec6e3c58e5b548abf579b194f6c35b4e     23664  fixtures/row0.json
+5f37f168d851ec3a030d8237eca19ead34ba3398e673526d91618c837c73af2a     23691  fixtures/row5.json
+6dbdd971f16687faee55fc64ff07e674d6abff49c287cd56c4f36aab6129e4bc      1802  fixtures/shipped_keyring.json
+b15a2da244563b611688bc5e61bf572a5dbabbca689decac5caf05392b355bd0     94629  fixtures/shipped_receipts.jsonl
+9189ab702c9cecefa68759aaeb6f13302b19f13ed306458ffea39093fa68e802        32  keys/bench-pass3-oracle.ed25519.pub
+8b14151383615676a99586b8eb547f638a393da00208970c3c5f0c74cdf4f197        32  keys/bench-pass3-oracle.slhdsa.pub
+e82e6e9a4aaca9f8209a86ef4fd28a9da0fb4f7fd0c12ca88a4fb9e0df3726ad      1452  keys/keyring.json
+bd89afba9f142456f35d162125cdcbee90daad2144d5b59e6dfc36091e6b7146    188635  ledgers/gate_receipts.jsonl
+f0dd424cc74f9bc6bfdb2ca73943434f1a3cc544e46a8a12d2a5e085d68f2769      4874  ledgers/mass_audit_clean_ledger.jsonl
+700b79924c32a8efcf2d267e1172528e41683e15d4c6ae9cc186d61c04620379       277  ledgers/mass_audit_corrupt_failures.jsonl
+2a8f5f2a69931a7b6ee62bdd508b207ab509f713fe2765918ac26d077c06f42c      3218  ledgers/mass_audit_corrupt_ledger.jsonl
+32ae39d38c785edede2d9c8066a8f9392623b705ca5b7c7dfd7c50fa459f7a2a      4874  ledgers/mass_audit_tampered_ledger.jsonl
