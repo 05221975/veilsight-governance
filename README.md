@@ -1,4 +1,4 @@
-# VeilSight Governance Suite (`veilsight-governance` v2.1.2)
+# VeilSight Governance Suite (`veilsight-governance` v2.1.3)
 
 **Standalone, offline, deterministic execution-boundary governance and NIST FIPS 205 post-quantum audit suite.** Zero network dependencies. Zero AI/LLM layer in the enforcement path.
 
@@ -26,7 +26,7 @@ VeilSight measures deterministic structural dynamics, enforces SHA-256-pinned po
 | `bin/vs-gov` | Top-level entry point & full offline `selftest` harness |
 | `bin/veilsight-gate` | Fail-closed policy & structural-integrity action gate |
 | `bin/veilsight-verify` | Read-only offline receipt, chain, policy-pin & PQC verifier |
-| `bin/veilsight-mass-audit` | Batch offline auditing of chat & interaction transcripts (`v2.1.2`) |
+| `bin/veilsight-mass-audit` | Batch offline auditing of chat & interaction transcripts (`v2.1.3`) |
 | `bin/veilsight-mcp-proxy` | Offline execution gate proxy for MCP tool calls |
 | `bin/veilsight-otel-export` | Export verified governance telemetry in OTel format |
 | `bin/veilsight-audit` | Audit ledger inspection and deterministic replay |
@@ -40,12 +40,12 @@ VeilSight measures deterministic structural dynamics, enforces SHA-256-pinned po
 
 **Prerequisites (`pyproject.toml`):** Python `>= 3.10`, `cryptography >= 42.0`, `numpy >= 1.24`; optional `slhdsa` for live hybrid FIPS 205 PQC signing/verification; optional `reportlab >= 4.0` and `Pillow >= 10.0` for PDF export.
 
-Download the `v2.1.2` release archive from GitHub Releases and verify its SHA-256 before unpacking:
+Download the `v2.1.3` release archive from GitHub Releases and verify its SHA-256 before unpacking:
 
 ```bash
-curl -LO https://github.com/05221975/veilsight-governance/releases/download/v2.1.2/veilsight-governance-v2.1.2.tar.gz
-echo "1c666e4583692a5484d05e968e6a386748b34ed63e8edf8cd8acbf8351efae7d  veilsight-governance-v2.1.2.tar.gz" | sha256sum -c -
-tar -xzf veilsight-governance-v2.1.2.tar.gz
+curl -LO https://github.com/05221975/veilsight-governance/releases/download/v2.1.3/veilsight-governance-v2.1.3.tar.gz
+echo "196f5d320fab012b838e8e42ec84042909cf5e04e9dab8d47640405756082bad  veilsight-governance-v2.1.3.tar.gz" | sha256sum -c -
+tar -xzf veilsight-governance-v2.1.3.tar.gz
 ```
 
 Unpack into a clean directory (or `--network=none` container) and run with bytecode generation disabled so Python does not write stray `.pyc` files into the verified tree:
@@ -55,7 +55,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 bin/vs-gov selftest
 echo "EXIT=$?"
 ```
 
-### Reference Verification Output (`v2.1.2`, Python 3.13, `EXIT=0`)
+### Reference Verification Output (`v2.1.3`, Python 3.13, `EXIT=0`)
 
 * `MANIFEST.sha256`: **145/145** exact match, `0` extra files
 * `py_compile`: **113/113** Python files clean
